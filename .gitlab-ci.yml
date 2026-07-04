@@ -8,6 +8,7 @@ deploy_prod:
   only:
     - main
   script:
+    - who
     - mkdir -p /home/sergio/www.noticiasweb.info
     - cp -r $CI_PROJECT_DIR/. /home/sergio/www.noticiasweb.info/
     - cd /home/sergio/www.noticiasweb.info
