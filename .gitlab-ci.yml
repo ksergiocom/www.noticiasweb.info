@@ -8,9 +8,9 @@ deploy_prod:
   only:
     - main
   script:
-    - mkdir -p /home/deploy/www.noticiasweb.info
-    - cp -r $CI_PROJECT_DIR/. /home/deploy/www.noticiasweb.info/
-    - cd /home/deploy/www.noticiasweb.info
+    - mkdir -p /home/sergio/www.noticiasweb.info
+    - cp -r $CI_PROJECT_DIR/. /home/sergio/www.noticiasweb.info/
+    - cd /home/sergio/www.noticiasweb.info
     - npm i
     - pm2 reload ecosystem.config.js --only noticiasweb-server
     - pm2 save
