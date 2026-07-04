@@ -28,7 +28,8 @@ module.exports = {
             autorestart: false,
 
             env: {
-                NODE_ENV: "production"
+                NODE_ENV: "production",
+                MONGO_URI: "mongodb://localhost:27017/noticiasweb"
             }
         }
     ]
