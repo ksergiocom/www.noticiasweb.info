@@ -1,0 +1,16 @@
+stages:
+  - deploy
+
+deploy_prod:
+  stage: deploy
+  tags:
+    - ksergio.com
+  only:
+    - main
+  script:
+    - cd /home/sergio/www.noticiasweb.info
+    - git fetch origin main
+    - git reset --hard origin/main
+    - npm i
+    - pm2 reload ecosystem.config.js --only noticiasweb-server
+    - pm2 save
