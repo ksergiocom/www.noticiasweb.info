@@ -4,7 +4,7 @@ stages:
 deploy_prod:
   stage: deploy
   tags:
-    - ksergio.com
+    - ksergiocom
   only:
     - main
   script:
