@@ -58,6 +58,7 @@ h1 span {
   border-radius: 4px;
   font-size: 1rem;
   background: white;
+  box-shadow: 2px 2px 0 var(--gray);
 }
 
 .buscador input:focus,
@@ -141,11 +142,13 @@ h1 span {
   padding: 1rem;
   border-radius: 6px;
   border: 1px solid var(--gray);
+  box-shadow: 2px 2px 0 var(--gray);
   display: flex;
   flex-direction: column;
   gap: 1rem;
   min-height: 100%;
   background: white;
+
 }
 
 .seccion-noticias article:hover {
