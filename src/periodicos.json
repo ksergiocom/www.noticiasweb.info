@@ -34,27 +34,12 @@
     "rss":"https://www.lavanguardia.com/rss/home.xml",
     "logo":"https://upload.wikimedia.org/wikipedia/commons/e/e4/La_Vanguardia_%28cabecera%29.svg"
   },
-  {
-    "idioma":"es",
-    "nombre":"El Periódico",
-    "url":"https://www.elperiodico.com/es/",
-    "rss":"https://www.elperiodico.com/es/cds/rss/?id=board.xml",
-    "logo":"https://upload.wikimedia.org/wikipedia/commons/0/05/Logo_El_Peri%C3%B3dico.png"
-  },
-
     {
     "idioma":"en",
     "nombre":"The New York Times",
     "url":"https://www.nytimes.com/internaional/",
     "rss":"https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
     "logo":"https://upload.wikimedia.org/wikipedia/commons/5/58/NewYorkTimes.svg"
-  },
-    {
-    "idioma":"en",
-    "nombre":"The Guardian",
-    "url":"https://www.theguardian.com/europe/",
-    "rss":"https://www.theguardian.com/europe/rss",
-    "logo":"https://upload.wikimedia.org/wikipedia/commons/7/75/The_Guardian_2018.svg"
   },
     {
     "idioma":"en",
@@ -100,16 +85,9 @@
   },
   {
     "idioma": "es",
-    "nombre": "La Razón",
-    "url": "https://www.larazon.es/",
-    "rss": "https://www.larazon.es/rss/portada.xml",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/8/8f/La_Raz%C3%B3n_logo.svg?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original"
-  },
-  {
-    "idioma": "es",
     "nombre": "Público",
     "url": "https://www.publico.es/",
-    "rss": "https://www.publico.es/rss/",
+    "rss": "https://periodicoclm.publico.es/rss/",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/9/96/Logo_publico.svg?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original"
   },
   {
@@ -133,13 +111,13 @@
     "rss": "https://okdiario.com/feed",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/4/4b/OKDIARIO.jpg?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original"
   },
-  {
-    "idioma": "es",
-    "nombre": "Vozpópuli",
-    "url": "https://www.vozpopuli.com/",
-    "rss": "https://www.vozpopuli.com/rss/",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/7/72/Vozpopuli-logo_02.png?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original"
-  },
+{
+    "idioma": "en",
+    "nombre": "Financial Times",
+    "url": "https://www.ft.com/",
+    "rss": "https://www.ft.com/rss/home",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Financial_Times_corporate_logo_%28no_background%29.svg?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original"
+  }
   {
     "idioma": "es",
     "nombre": "Expansión",
@@ -154,13 +132,13 @@
     "rss": "https://feeds.elpais.com/mrss-s/pages/ep/site/cincodias.elpais.com/portada",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/0/01/Cinco_D%C3%ADas_logo.svg?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original"
   },
-  {
-    "idioma": "es",
-    "nombre": "El Economista",
-    "url": "https://www.eleconomista.es/",
-    "rss": "https://www.eleconomista.es/rss/rss-seleccion-ee.php",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/c/c2/El_Economista.es.svg?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original"
-  },
+{
+    "idioma": "en",
+    "nombre": "CNN",
+    "url": "https://edition.cnn.com/world",
+    "rss": "http://rss.cnn.com/rss/edition_world.rss",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/b/b1/CNN.svg"
+  }
   {
     "idioma": "es",
     "nombre": "Marca",
