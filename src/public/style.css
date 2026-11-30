@@ -220,9 +220,16 @@ h1 span {
   color: #ffffff;
 }
 
-.seccion-noticias article > div > div {
+.seccion-noticias article .noticia-header {
   display: flex;
-  gap: 0.8rem;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.seccion-noticias article .noticia-header > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
 }
 
 .seccion-noticias article .noticia-header img {
