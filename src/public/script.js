@@ -293,3 +293,50 @@ actualizarFechasRelativas();
 setInterval(actualizarFechasRelativas, 60_000);
 
 observer.observe(sentinel);
+
+
+
+const cumpleFiltrosActivos = (noticia) => {
+  const periodicoId = String(noticia.periodicoId ?? noticia.periodico?._id ?? "");
+
+  if (
+    state.periodicosIds.length > 0 &&
+    periodicoId &&
+    !state.periodicosIds.includes(periodicoId)
+  ) {
+    return false;
+  }
+
+  if (state.textoBuscado) {
+    const titulo = String(noticia.title ?? "").toLowerCase();
+    const busqueda = state.textoBuscado.toLowerCase();
+    if (!titulo.includes(busqueda)) {
+      return false;
+    }
+  }
+
+  return true;
+};
+
+const eventSource = new EventSource("/noticias/stream");
+
+eventSource.onmessage = (event) => {
+  try {
+    const noticia = JSON.parse(event.data);
+
+    if (!cumpleFiltrosActivos(noticia)) {
+      return;
+    }
+
+    // Evitar duplicados si la noticia ya estaba renderizada
+    if (seccionNoticias.querySelector(`a[href="${CSS.escape(noticia.link)}"]`)) {
+      return;
+    }
+
+    const card = renderNoticia(noticia);
+    card.classList.add("noticia-nueva");
+    seccionNoticias.prepend(card);
+  } catch (error) {
+    console.error("Error procesando evento SSE:", error);
+  }
+};

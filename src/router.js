@@ -10,19 +10,75 @@ const toObjectIds = (ids) => {
     .map((id) => new ObjectId(id));
 };
 
+// --- SSE: Clientes conectados y Change Stream único ---
+const sseClients = new Set();
+let changeStreamStarted = false;
+
+const iniciarChangeStream = () => {
+  if (changeStreamStarted) return;
+  changeStreamStarted = true;
+
+  const pipeline = [{ $match: { operationType: "insert" } }];
+  const changeStream = noticiasCollection.watch(pipeline);
+
+  changeStream.on("change", async (change) => {
+    try {
+      const nuevaNoticia = change.fullDocument;
+      if (!nuevaNoticia) return;
+
+      // Adjuntar datos del periódico (logo y nombre) igual que en el $lookup
+      if (nuevaNoticia.periodicoId) {
+        nuevaNoticia.periodico = await periodicosCollection.findOne({
+          _id: new ObjectId(nuevaNoticia.periodicoId),
+        });
+      }
+
+      const payload = `data: ${JSON.stringify(nuevaNoticia)}\n\n`;
+      for (const clientRes of sseClients) {
+        clientRes.write(payload);
+      }
+    } catch (err) {
+      console.error("Error procesando Change Stream:", err);
+    }
+  });
+
+  changeStream.on("error", (err) => {
+    console.error("Error en Change Stream de MongoDB:", err);
+    changeStreamStarted = false;
+    setTimeout(iniciarChangeStream, 5000);
+  });
+};
+
+iniciarChangeStream();
+
+router.get("/noticias/stream", (req, res) => {
+  res.setHeader("Content-Type", "text/event-stream");
+  res.setHeader("Cache-Control", "no-cache");
+  res.setHeader("Connection", "keep-alive");
+  res.setHeader("X-Accel-Buffering", "no"); // Evita que Nginx almacene en búfer el stream
+  res.flushHeaders();
+
+  sseClients.add(res);
+
+  // Latido cada 25s para que proxies/routers no cierren la conexión inactiva
+  const keepAlive = setInterval(() => {
+    res.write(": keep-alive\n\n");
+  }, 25000);
+
+  req.on("close", () => {
+    clearInterval(keepAlive);
+    sseClients.delete(res);
+  });
+});
+// ----------------------------------------------------
+
 router.get("/", async (req, res) => {
   const periodicos = await periodicosCollection.find().toArray();
 
   const noticias = await noticiasCollection
     .aggregate([
-      {
-        $sort: {
-          isoDate: -1,
-        },
-      },
-      {
-        $limit: 20,
-      },
+      { $sort: { isoDate: -1 } },
+      { $limit: 20 },
       {
         $lookup: {
           from: "periodicos",
@@ -60,63 +116,33 @@ router.post("/noticias/buscar", async (req, res) => {
 
     if (Array.isArray(periodicosIds) && periodicosIds.length > 0) {
       const objectIds = toObjectIds(periodicosIds);
-
       if (objectIds.length > 0) {
-        filter.periodicoId = {
-          $in: objectIds,
-        };
+        filter.periodicoId = { $in: objectIds };
       }
     }
 
     const texto = String(textoBuscado).trim();
-
     if (texto) {
-      filter.$text = {
-        $search: texto,
-      };
+      filter.$text = { $search: texto };
     }
 
     const pipeline = [];
-
     if (Object.keys(filter).length > 0) {
-      pipeline.push({
-        $match: filter,
-      });
+      pipeline.push({ $match: filter });
     }
 
     if (texto) {
       pipeline.push(
-        {
-          $addFields: {
-            score: {
-              $meta: "textScore",
-            },
-          },
-        },
-        {
-          $sort: {
-            score: {
-              $meta: "textScore",
-            },
-            isoDate: -1,
-          },
-        },
+        { $addFields: { score: { $meta: "textScore" } } },
+        { $sort: { score: { $meta: "textScore" }, isoDate: -1 } },
       );
     } else {
-      pipeline.push({
-        $sort: {
-          isoDate: -1,
-        },
-      });
+      pipeline.push({ $sort: { isoDate: -1 } });
     }
 
     pipeline.push(
-      {
-        $skip: skip,
-      },
-      {
-        $limit: limitNumber,
-      },
+      { $skip: skip },
+      { $limit: limitNumber },
       {
         $lookup: {
           from: "periodicos",
@@ -150,15 +176,12 @@ router.post("/noticias/buscar", async (req, res) => {
     });
   } catch (error) {
     console.error(error);
-
-    res.status(500).json({
-      message: "Error obteniendo noticias",
-    });
+    res.status(500).json({ message: "Error obteniendo noticias" });
   }
 });
 
-router.all('/{*splat}', (req, res) => {
-  res.redirect('/');
+router.all("/{*splat}", (req, res) => {
+  res.redirect("/");
 });
 
 module.exports = {

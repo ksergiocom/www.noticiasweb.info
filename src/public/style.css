@@ -313,3 +313,20 @@ h1 span {
     font-size: 1.4rem;
   }
 }
+
+
+@keyframes entrarNoticia {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.noticia-nueva {
+  display: block;
+  animation: entrarNoticia 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
