@@ -2,6 +2,7 @@
   --gray: #1a1a1a;
   --gray-soft: #e5e5e5;
   --gray-muted: #494949;
+  --gray-shadow: #3d3d3d;
   --bg: #fcfcfc;
 }
 
@@ -52,13 +53,13 @@ h1 span {
 .buscador input,
 #textoBuscado {
   width: 100%;
-  max-width: 40rem;
+  max-width: 45rem;
   padding: 0.4rem 1rem;
   border: 1px solid var(--gray-muted);
   border-radius: 4px;
   font-size: 1rem;
   background: white;
-  box-shadow: 2px 2px 0 var(--gray);
+  box-shadow: 2px 2px 0 var(--gray-shadow);
 }
 
 .buscador input:focus,
@@ -66,20 +67,22 @@ h1 span {
   transition: all;
   transition-duration: 200ms;
   outline: 1px solid var(--gray-muted);
-  box-shadow: 4px 4px 0 var(--gray);
+  box-shadow: 4px 4px 0 var(--gray-shadow);
 }
 
 /* Selector de periódicos */
-
 .selector-periodicos {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(3.5rem, 1fr));
   gap: 1rem;
+  width: 100%;
+  max-width: 45rem; /* Ajusta este valor para controlar cuántos caben por fila */
   padding-bottom: 0.5rem;
 }
 
 .selector-periodicos li {
-  flex: 0 0 auto;
+  display: flex;
+  justify-content: center;
 }
 
 .periodico-btn {
@@ -143,8 +146,8 @@ h1 span {
   overflow: hidden;
   padding: 1rem;
   border-radius: 6px;
-  border: 1px solid var(--gray);
-  box-shadow: 2px 2px 0 var(--gray);
+  border: 1px solid var(--gray-shadow);
+  box-shadow: 2px 2px 0 var(--gray-shadow);
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -152,14 +155,15 @@ h1 span {
   background: white;
   transition:
     transform 200ms ease,
-    box-shadow 200ms ease;
+    box-shadow 200ms ease,
+    border-color 200ms ease;
 }
 
 .seccion-noticias article:hover {
   transform: translate(-2px, -2px);
-  box-shadow: 4px 4px 0 var(--gray);
+  border-color: var(--gray-muted);
+  box-shadow: 4px 4px 0 var(--gray-shadow);
 }
-
 /* Imagen de fondo y overlay oscuro */
 .seccion-noticias article.has-image {
   background: #000;
