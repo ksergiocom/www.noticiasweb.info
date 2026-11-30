@@ -33,14 +33,22 @@ html(lang="es")
             )
 
         section#seccionNoticias.seccion-noticias
-            each noticia in noticias 
-                a(href=noticia.link): article.noticia
-                    div.noticia-header
-                        img(src=noticia.periodico.logo, alt=noticia.periodico.nombre)
-                        div 
-                            h3= noticia.periodico.nombre
-                            p: small.fecha-relativa(data-date=noticia.isoDate ? noticia.isoDate.toISOString() : "")= noticia.isoDate ? noticia.isoDate.toLocaleString("es-ES") : ""
-                    h2= noticia.title
+                    each noticia in noticias 
+                        a(href=noticia.link)
+                            article.noticia(class=noticia.image ? "has-image" : "")
+                                if noticia.image
+                                    img.noticia-bg(
+                                        src=noticia.image,
+                                        alt="",
+                                        loading="lazy",
+                                        onerror="this.closest('article').classList.remove('has-image'); this.remove();"
+                                    )
+                                div.noticia-header
+                                    img(src=noticia.periodico.logo, alt=noticia.periodico.nombre)
+                                    div 
+                                        h3= noticia.periodico.nombre
+                                        p: small.fecha-relativa(data-date=noticia.isoDate ? noticia.isoDate.toISOString() : "")= noticia.isoDate ? noticia.isoDate.toLocaleString("es-ES") : ""
+                                h2= noticia.title
 
         div#loader.loader Cargando...
         div#sentinel

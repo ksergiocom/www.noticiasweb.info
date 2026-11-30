@@ -47,6 +47,7 @@ const formatDate = (value) => {
 
 const renderNoticia = (noticia) => {
   const periodico = noticia.periodico ?? {};
+  const hasImage = Boolean(noticia.image);
 
   const link = document.createElement("a");
   link.className = "noticia-link";
@@ -55,7 +56,18 @@ const renderNoticia = (noticia) => {
   link.rel = "noopener noreferrer";
 
   link.innerHTML = `
-    <article class="noticia">
+    <article class="noticia${hasImage ? " has-image" : ""}">
+      ${
+        hasImage
+          ? `<img
+              class="noticia-bg"
+              src="${escapeHtml(noticia.image)}"
+              alt=""
+              loading="lazy"
+              onerror="this.closest('article').classList.remove('has-image'); this.remove();"
+            >`
+          : ""
+      }
       <div class="noticia-header">
         <img src="${escapeHtml(periodico.logo)}" alt="${escapeHtml(periodico.nombre)}">
         <div>

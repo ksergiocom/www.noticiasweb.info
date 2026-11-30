@@ -19,8 +19,8 @@ app.use(
       directives: {
         imgSrc: [
           "'self'",
-          "data:",
-          "https://upload.wikimedia.org",
+          "data",
+          "https:",
         ],
       },
     },

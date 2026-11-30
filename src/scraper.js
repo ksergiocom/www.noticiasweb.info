@@ -11,7 +11,14 @@ const {
   ingestaErroresCollection,
 } = require("./db");
 
-const parser = new Parser();
+const parser = new Parser({
+  customFields: {
+    item: [
+      ["media:content", "mediaContent", { keepArray: true }],
+      ["media:thumbnail", "mediaThumbnail", { keepArray: true }],
+    ],
+  },
+});
 
 const CONCURRENCY = 5;
 const limit = pLimit(CONCURRENCY);
@@ -109,6 +116,20 @@ const parseRssWithTimeout = async (url, timeoutMs = 15000) => {
   }
 };
 
+const getImage = (item) => {
+  // 1. Estándar RSS 2.0 (<enclosure url="...">)
+  if (item.enclosure?.url) return item.enclosure.url;
+
+  // 2. Estándar Media RSS (<media:content> y <media:thumbnail>)
+  const media = item.mediaContent?.[0]?.$?.url || item.mediaThumbnail?.[0]?.$?.url;
+  if (media) return media;
+
+  // 3. Imagen incrustada en el cuerpo HTML (<img src="...">)
+  const html = item["content:encoded"] || item.content || "";
+  const match = html.match(/<img[^>]+src=["']([^"']+)["']/i);
+  return match ? match[1] : null;
+};
+
 const scrapPeriodico = async (periodico) => {
   if (!periodico.rss) {
     const error = new Error("No tiene RSS válido");
@@ -137,6 +158,7 @@ const scrapPeriodico = async (periodico) => {
               title: item.title,
               isoDate: item.isoDate ? new Date(item.isoDate) : null,
               content: item.content,
+              image: getImage(item),
 
               periodicoId: periodico._id,
               periodicoNombre: periodico.nombre,
@@ -182,6 +204,9 @@ const scrapPeriodico = async (periodico) => {
     await registrarErrorIngesta(periodico, error);
   }
 };
+
+
+
 const scrap = async () => {
   try {
     await initDb();
@@ -200,6 +225,8 @@ const scrap = async () => {
     console.log("Conexión Mongo cerrada");
   }
 };
+
+
 
 scrap()
   .then(() => {
