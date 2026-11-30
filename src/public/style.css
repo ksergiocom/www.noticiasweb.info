@@ -24,13 +24,13 @@ body {
   background: var(--bg);
 }
 
-header{
+header {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
 }
 
-header img{
+header img {
   height: 1.3rem;
   width: 1.3rem;
 }
@@ -71,12 +71,13 @@ h1 span {
 }
 
 /* Selector de periódicos */
+
 .selector-periodicos {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(3.5rem, 1fr));
   gap: 1rem;
   width: 100%;
-  max-width: 45rem; /* Ajusta este valor para controlar cuántos caben por fila */
+  max-width: 45rem;
   padding-bottom: 0.5rem;
 }
 
@@ -90,7 +91,7 @@ h1 span {
   border: none;
   background: transparent;
   cursor: pointer;
-  opacity: 0.55;
+  opacity: 0.12;
   transition:
     opacity 150ms ease,
     transform 150ms ease;
@@ -116,7 +117,7 @@ h1 span {
 }
 
 .periodico-btn:hover {
-  transform: translateY(-4px);
+  /* transform: translateY(-4px); */
 }
 
 .periodico-btn.is-selected {
@@ -160,13 +161,13 @@ h1 span {
 }
 
 .seccion-noticias article:hover {
-  transform: translate(-2px, -2px);
-  border-color: var(--gray-muted);
-  box-shadow: 4px 4px 0 var(--gray-shadow);
+  /* transform: translate(-2px, -2px); */
+  /* box-shadow: 3px 3px 0 var(--gray-shadow); */
 }
-/* Imagen de fondo y overlay oscuro */
+
+/* Imagen de fondo y overlay blanco en reposo / oscuro en hover */
 .seccion-noticias article.has-image {
-  background: #000;
+  background: white;
 }
 
 .seccion-noticias article .noticia-bg {
@@ -179,20 +180,27 @@ h1 span {
   border-radius: 0;
   border: none;
   z-index: 0;
-  transition: transform 350ms ease;
+  filter: blur(2px);
+  transition:
+    filter 300ms ease;
+}
+
+.seccion-noticias article.has-image:hover .noticia-bg {
+  filter: blur(0);
+  transform: scale(1.02);
 }
 
 .seccion-noticias article.has-image::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.8);
+  background: rgba(255, 255, 255, 0.84);
   z-index: 1;
   transition: background-color 250ms ease;
 }
 
 .seccion-noticias article.has-image:hover::before {
-  background: rgba(0, 0, 0, 0.35);
+  background: rgba(0, 0, 0, 0.45);
 }
 
 /* Contenido por encima del overlay */
@@ -203,7 +211,8 @@ h1 span {
   opacity: 0.9;
   transition:
     opacity 250ms ease,
-    color 250ms ease;
+    color 250ms ease,
+    text-shadow 250ms ease;
 }
 
 .seccion-noticias article:hover .noticia-header,
@@ -212,16 +221,21 @@ h1 span {
 }
 
 .seccion-noticias article.has-image h2,
-.seccion-noticias article.has-image h3,
+.seccion-noticias article.has-image h3 {
+  color: var(--gray);
+  text-shadow: none;
+}
+
 .seccion-noticias article.has-image small {
-  color: rgba(255, 255, 255, 0.93);
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+  color: var(--gray-muted);
+  text-shadow: none;
 }
 
 .seccion-noticias article.has-image:hover h2,
 .seccion-noticias article.has-image:hover h3,
 .seccion-noticias article.has-image:hover small {
   color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
 }
 
 .seccion-noticias article .noticia-header {
@@ -291,6 +305,7 @@ h1 span {
   }
 
   .selector-periodicos {
+    grid-template-columns: repeat(auto-fill, minmax(3rem, 1fr));
     gap: 0.75rem;
   }
 
