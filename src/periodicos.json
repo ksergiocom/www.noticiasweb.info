@@ -76,5 +76,124 @@
     "url":"https://euromaidanpress.com/",
     "rss":"http://euromaidanpress.com/feed/",
     "logo":"https://upload.wikimedia.org/wikipedia/commons/d/dc/Euromaidan_Press.png"
+  },
+  {
+    "idioma": "es",
+    "nombre": "El Confidencial",
+    "url": "https://www.elconfidencial.com/",
+    "rss": "https://rss.elconfidencial.com/espana/",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/3/3e/El_Confidencial_logo.svg"
+  },
+  {
+    "idioma": "es",
+    "nombre": "elDiario.es",
+    "url": "https://www.eldiario.es/",
+    "rss": "https://www.eldiario.es/rss/",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/8/87/ElDiario.es_logo.svg"
+  },
+  {
+    "idioma": "es",
+    "nombre": "El Español",
+    "url": "https://www.elespanol.com/",
+    "rss": "https://www.elespanol.com/rss/",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/6/64/El_Espa%C3%B1ol_logo.svg"
+  },
+  {
+    "idioma": "es",
+    "nombre": "La Razón",
+    "url": "https://www.larazon.es/",
+    "rss": "https://www.larazon.es/rss/portada.xml",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/4/45/La_Raz%C3%B3n_%28Espa%C3%B1a%29_logo.svg"
+  },
+  {
+    "idioma": "es",
+    "nombre": "Público",
+    "url": "https://www.publico.es/",
+    "rss": "https://www.publico.es/rss/",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/0/0a/P%C3%BAblico_logo.svg"
+  },
+  {
+    "idioma": "es",
+    "nombre": "Europa Press",
+    "url": "https://www.europapress.es/",
+    "rss": "https://www.europapress.es/rss/rss.aspx",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/2/22/Europa_Press_logo.svg"
+  },
+  {
+    "idioma": "es",
+    "nombre": "RTVE Noticias",
+    "url": "https://www.rtve.es/noticias/",
+    "rss": "https://api2.rtve.es/rss/temas_noticias.xml",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Logo_RTVE.svg"
+  },
+  {
+    "idioma": "es",
+    "nombre": "OKDIARIO",
+    "url": "https://okdiario.com/",
+    "rss": "https://okdiario.com/feed",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/4/44/OKDIARIO_logo.svg"
+  },
+  {
+    "idioma": "es",
+    "nombre": "Vozpópuli",
+    "url": "https://www.vozpopuli.com/",
+    "rss": "https://www.vozpopuli.com/rss/",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Vozp%C3%B3puli_logo.svg"
+  },
+  {
+    "idioma": "es",
+    "nombre": "Expansión",
+    "url": "https://www.expansion.com/",
+    "rss": "https://e00-expansion.uecdn.es/rss/portada.xml",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Expansi%C3%B3n_%28peri%C3%B3dico%29_logo.svg"
+  },
+  {
+    "idioma": "es",
+    "nombre": "Cinco Días",
+    "url": "https://cincodias.elpais.com/",
+    "rss": "https://feeds.elpais.com/mrss-s/pages/ep/site/cincodias.elpais.com/portada",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Cinco_D%C3%ADas_logo.svg"
+  },
+  {
+    "idioma": "es",
+    "nombre": "El Economista",
+    "url": "https://www.eleconomista.es/",
+    "rss": "https://www.eleconomista.es/rss/rss-seleccion-ee.php",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/6/6f/ElEconomista.es_logo.svg"
+  },
+  {
+    "idioma": "es",
+    "nombre": "Marca",
+    "url": "https://www.marca.com/",
+    "rss": "https://e00-marca.uecdn.es/rss/portada.xml",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/1/16/Marca_logo.svg"
+  },
+  {
+    "idioma": "es",
+    "nombre": "Diario AS",
+    "url": "https://as.com/",
+    "rss": "https://feeds.as.com/mrss-s/pages/as/site/as.com/portada",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Diario_AS_logo.svg"
+  },
+  {
+    "idioma": "es",
+    "nombre": "Mundo Deportivo",
+    "url": "https://www.mundodeportivo.com/",
+    "rss": "https://www.mundodeportivo.com/rss/home.xml",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Mundo_Deportivo_logo.svg"
+  },
+  {
+    "idioma": "es",
+    "nombre": "La Voz de Galicia",
+    "url": "https://www.lavozdegalicia.es/",
+    "rss": "https://www.lavozdegalicia.es/index.xml",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/b/b8/La_Voz_de_Galicia_logo.svg"
+  },
+  {
+    "idioma": "es",
+    "nombre": "El Correo",
+    "url": "https://www.elcorreo.com/",
+    "rss": "https://www.elcorreo.com/rss/2.0/portada",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/8/86/El_Correo_logo.svg"
   }
 ]
