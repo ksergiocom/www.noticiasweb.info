@@ -1,66 +1,66 @@
 [
   {
-    "idioma":"es",
-    "nombre":"El País",
-    "url":"https://elpais.com/",
-    "rss":"https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada",
-    "logo":"https://upload.wikimedia.org/wikipedia/commons/a/a5/El_Pa%C3%ADs_logo.svg"
+    "idioma": "es",
+    "nombre": "El País",
+    "url": "https://elpais.com/",
+    "rss": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/a/a5/El_Pa%C3%ADs_logo.svg"
   },
   {
-    "idioma":"es",
-    "nombre":"ABC",
-    "url":"https://www.abc.es/",
-    "rss":"https://www.abc.es/rss/2.0/portada/",
-    "logo":"https://upload.wikimedia.org/wikipedia/commons/c/c3/Diario_ABC_logo.svg"
+    "idioma": "es",
+    "nombre": "ABC",
+    "url": "https://www.abc.es/",
+    "rss": "https://www.abc.es/rss/2.0/portada/",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Diario_ABC_logo.svg"
   },
   {
-    "idioma":"es",
-    "nombre":"El Mundo",
-    "url":"https://www.elmundo.es/",
-    "rss":"https://e00-elmundo.uecdn.es/elmundo/rss/portada.xml",
-    "logo":"https://upload.wikimedia.org/wikipedia/commons/7/7b/El_Mundo_logo.svg"
+    "idioma": "es",
+    "nombre": "El Mundo",
+    "url": "https://www.elmundo.es/",
+    "rss": "https://e00-elmundo.uecdn.es/elmundo/rss/portada.xml",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/7/7b/El_Mundo_logo.svg"
   },
   {
-    "idioma":"es",
-    "nombre":"20 Minutos",
-    "url":"https://www.20minutos.es/",
-    "rss":"https://www.20minutos.es/rss",
-    "logo":"https://upload.wikimedia.org/wikipedia/commons/0/06/20_minutos.svg"
+    "idioma": "es",
+    "nombre": "20 Minutos",
+    "url": "https://www.20minutos.es/",
+    "rss": "https://www.20minutos.es/rss",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/0/06/20_minutos.svg"
   },
   {
-    "idioma":"es",
-    "nombre":"La Vanguardia",
-    "url":"https://www.lavanguardia.com/",
-    "rss":"https://www.lavanguardia.com/rss/home.xml",
-    "logo":"https://upload.wikimedia.org/wikipedia/commons/e/e4/La_Vanguardia_%28cabecera%29.svg"
+    "idioma": "es",
+    "nombre": "La Vanguardia",
+    "url": "https://www.lavanguardia.com/",
+    "rss": "https://www.lavanguardia.com/rss/home.xml",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/e/e4/La_Vanguardia_%28cabecera%29.svg"
   },
-    {
-    "idioma":"en",
-    "nombre":"The New York Times",
-    "url":"https://www.nytimes.com/internaional/",
-    "rss":"https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
-    "logo":"https://upload.wikimedia.org/wikipedia/commons/5/58/NewYorkTimes.svg"
+  {
+    "idioma": "en",
+    "nombre": "The New York Times",
+    "url": "https://www.nytimes.com/internaional/",
+    "rss": "https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/5/58/NewYorkTimes.svg"
   },
-    {
-    "idioma":"en",
-    "nombre":"BBC",
-    "url":"https://www.bbc.com/",
-    "rss":"https://feeds.bbci.co.uk/news/rss.xml",
-    "logo":"https://upload.wikimedia.org/wikipedia/commons/4/41/BBC_Logo_2021.svg"
+  {
+    "idioma": "en",
+    "nombre": "BBC",
+    "url": "https://www.bbc.com/",
+    "rss": "https://feeds.bbci.co.uk/news/rss.xml",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/4/41/BBC_Logo_2021.svg"
   },
-    {
-    "idioma":"uk",
-    "nombre":"Українська правда",
-    "url":"https://www.pravda.com.ua/",
-    "rss":"https://www.pravda.com.ua/eng/rss/view_news/",
-    "logo":"https://upload.wikimedia.org/wikipedia/commons/f/fc/%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%B0_%D0%BF%D1%80%D0%B0%D0%B2%D0%B4%D0%B0.svg"
+  {
+    "idioma": "uk",
+    "nombre": "Українська правда",
+    "url": "https://www.pravda.com.ua/",
+    "rss": "https://www.pravda.com.ua/eng/rss/view_news/",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/f/fc/%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%B0_%D0%BF%D1%80%D0%B0%D0%B2%D0%B4%D0%B0.svg"
   },
-    {
-    "idioma":"un",
-    "nombre":"Euromaidan Press",
-    "url":"https://euromaidanpress.com/",
-    "rss":"http://euromaidanpress.com/feed/",
-    "logo":"https://upload.wikimedia.org/wikipedia/commons/d/dc/Euromaidan_Press.png"
+  {
+    "idioma": "un",
+    "nombre": "Euromaidan Press",
+    "url": "https://euromaidanpress.com/",
+    "rss": "http://euromaidanpress.com/feed/",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Euromaidan_Press.png"
   },
   {
     "idioma": "es",
@@ -111,13 +111,13 @@
     "rss": "https://okdiario.com/feed",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/4/4b/OKDIARIO.jpg?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original"
   },
-{
+  {
     "idioma": "en",
     "nombre": "Financial Times",
     "url": "https://www.ft.com/",
     "rss": "https://www.ft.com/rss/home",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Financial_Times_corporate_logo_%28no_background%29.svg?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original"
-  }
+  },
   {
     "idioma": "es",
     "nombre": "Expansión",
@@ -132,13 +132,13 @@
     "rss": "https://feeds.elpais.com/mrss-s/pages/ep/site/cincodias.elpais.com/portada",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/0/01/Cinco_D%C3%ADas_logo.svg?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original"
   },
-{
+  {
     "idioma": "en",
     "nombre": "CNN",
     "url": "https://edition.cnn.com/world",
     "rss": "http://rss.cnn.com/rss/edition_world.rss",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/b/b1/CNN.svg"
-  }
+  },
   {
     "idioma": "es",
     "nombre": "Marca",
